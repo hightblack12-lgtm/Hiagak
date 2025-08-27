@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>HIGHTBLACKSHOP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Audiowide','Orbitron',sans-serif;background:linear-gradient(45deg,#0a0a0a,#330000,#0a0a0a,#330000);background-size:400% 400%;animation:bgMove 25s linear infinite;display:flex;justify-content:center;align-items:center;min-height:100vh;overflow:hidden} 
+@keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.container{position:relative;background:#330000;border-radius:12px;padding:25px 20px;width:90%;max-width:400px;text-align:center;box-shadow:0 0 15px rgba(255,26,26,0.3);border:2px solid rgba(255,26,26,0.3);display:flex;flex-direction:column;align-items:center} 
+h1{font-size:28px;color:#ff4d4d;text-shadow:none;margin-bottom:18px} 
+input[type="password"]{width:100%;padding:12px;margin:8px 0;border-radius:6px;border:none;font-size:16px;background:#330000;color:#fff;box-shadow:0 0 8px rgba(255,26,26,0.3) inset;transition:.3s} 
+input[type="password"]:focus{outline:none;box-shadow:0 0 20px rgba(255,77,77,0.3) inset} 
+button{width:100%;padding:12px;margin-top:10px;border:none;border-radius:6px;font-size:16px;font-weight:bold;background:rgba(255,26,26,0.3);color:#111;cursor:pointer;box-shadow:0 0 12px rgba(255,26,26,0.3), inset 0 0 15px rgba(255,77,77,0.3);animation:borderGlow 1.5s infinite alternate} 
+button:hover{transform:scale(1.05)} 
+@keyframes borderGlow{0%{box-shadow:0 0 5px rgba(255,26,26,0.3)}50%{box-shadow:0 0 15px rgba(255,77,77,0.3)}100%{box-shadow:0 0 5px rgba(255,26,26,0.3)}} 
+.overlay{display:none;position:fixed;inset:0;background: rgba(0,0,0,0.85);justify-content:center;align-items:center;flex-direction:column;z-index:999} 
+.accessText{font-size:28px;color:#0f0;text-shadow:0 0 10px #0f0,0 0 25px #00ff33;opacity:0;animation:fadeInText .8s forwards;display:flex;align-items:center;gap:8px} 
+.checkSVG{width:24px;height:24px;overflow: visible} 
+.checkPath{stroke-dasharray:60;stroke-dashoffset:60;stroke:#0f0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter: drop-shadow(0 0 6px #0f0) drop-shadow(0 0 12px #0f0} 
+@keyframes fadeInText{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}} 
+.loading{display:none;margin-top:18px;display:flex;flex-direction:column;align-items:center;position:relative} 
+.ringContainer{position:relative;width:90px;height:90px} 
+.ringSVG{width:100%;height:100%} 
+.ringBG{fill:transparent;stroke:#222;stroke-width:4} 
+.ringFG{fill:transparent;stroke:url(#gradRed);stroke-width:4;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;stroke-dasharray:282.6;stroke-dashoffset:282.6;filter: drop-shadow(0 0 6px rgba(255,26,26,0.3));animation:rotateGrad 2s linear infinite} 
+@keyframes rotateGrad{0%{transform:rotate(-90deg)}100%{transform:rotate(270deg)}} 
+#percentText{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Orbitron',sans-serif;font-size:14px;color:#0f0;text-shadow:0 0 4px #0f0} 
+.loadingText{color:#0f0;font-size:13px;margin-top:6px;text-shadow:0 0 6px #0f0} 
+.injectResult{margin-top:18px;display:flex;flex-direction:column;align-items:center;width:100%} 
+.module{opacity:0;margin:6px 0;font-size:16px;color:#0f0;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;border:2px solid rgba(255,26,26,0.3);border-radius:6px;width:90%} 
+.module span{display:inline-block;text-shadow:0 0 6px #0f0,0 0 10px #00ff33} 
+.status{margin-top:12px;font-size:13px;background:#330000;padding:8px;border-radius:6px;color:#0f0;animation:borderGlow 2s infinite alternate} 
+.footer{margin-top:15px;font-size:12px;color:#0f0;text-align:center;width:100%}
+</style>
+</head>
+<body>
+<div class="container" id="login">
+<h1>HIGHTBLACKSHOP</h1>
+<input type="password" id="senha" placeholder="ใส่รหัสผ่านของคุณ" />
+<button onclick="verificarSenha()">เข้าสู่ระบบ</button>
+<div class="footer">© 2025 HIGHTBLACK TEAM - SENSI MASTER</div>
+</div>
+
+<div class="overlay" id="overlay">
+<div class="accessText">
+<svg class="checkSVG" viewBox="0 0 52 52"><path class="checkPath" d="M14 27 L22 35 L38 17" fill="none"/></svg>
+ACCESS GRANTED
+</div>
+</div>
+
+<div class="container painel" id="painel" style="display:none;">
+<h1>AIM HIGHTBLACK</h1>
+<button id="injectBtn">🚀 INJETAR</button>
+<div class="loading" id="loading">
+<div class="ringContainer">
+<svg class="ringSVG">
+<defs>
+<linearGradient id="gradRed" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#ff1a1a"/>
+<stop offset="50%" stop-color="#ff4d4d"/>
+<stop offset="100%" stop-color="#ff0000"/>
+</linearGradient>
+</defs>
+<circle class="ringBG" cx="50" cy="50" r="45"/>
+<circle class="ringFG" cx="50" cy="50" r="45"/>
+</svg>
+<div id="percentText">0%</div>
+</div>
+<div class="loadingText" id="loadingText">Preparing...</div>
+</div>
+
+<div class="injectResult" id="injectResult">
+<div class="module" id="mod1"><svg class="checkSVG" viewBox="0 0 52 52"><path class="checkPath" d="M14 27 L22 35 L38 17" fill="none"/></svg><span>Zenzi</span></div>
+<div class="module" id="mod2"><svg class="checkSVG" viewBox="0 0 52 52"><path class="checkPath" d="M14 27 L22 35 L38 17" fill="none"/></svg><span>AIM SENSI</span></div>
+<div class="module" id="mod3"><svg class="checkSVG" viewBox="0 0 52 52"><path class="checkPath" d="M14 27 L22 35 L38 17" fill="none"/></svg><span>SENSI 200%</span></div>
+<div class="module" id="mod4"><svg class="checkSVG" viewBox="0 0 52 52"><path class="checkPath" d="M14 27 L22 35 L38 17" fill="none"/></svg><span>AUTO HEADSHOT</span></div>
+<div class="module" id="mod5"><svg class="checkSVG" viewBox="0 0 52 52"><path class="checkPath" d="M14 27 L22 35 L38 17" fill="none"/></svg><span>REGIDIT VIO</span></div>
+<div class="status" id="status">❌ ฟังก์ชันยังไม่พร้อมใช้งาน</div>
+</div>
+<div class="footer">© 2025 HIGHTBLACK TEAM - SENSI MASTER</div>
+</div>
+
+<script>
+!function(){
+function encode(e){return btoa(e)}
+function verificarSenha(){
+const senha=document.getElementById("senha").value;
+if(encode(senha)===encode("HIGHTBLACK")){
+document.getElementById("login").style.display="none";
+const overlay=document.getElementById("overlay");
+overlay.style.display="flex";
+document.getElementById("loginSound")?.play();
+overlay.querySelector(".checkPath").style.animation="drawCheck .8s forwards, checkBounce .8s forwards";
+setTimeout(()=>{overlay.style.display="none";document.getElementById("painel").style.display="flex"},2000);
+}else alert("❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่");
+}
+
+function animateInject(){
+const loading=document.getElementById("loading"),
+result=document.getElementById("injectResult"),
+status=document.getElementById("status"),
+text=document.getElementById("loadingText"),
+percent=document.getElementById("percentText");
+loading.style.display="flex";result.style.display="none";status.textContent="⚡ Injecting...";status.style.color="orange";
+let steps=["Injecting module...","Bypassing firewall...","Optimizing core...","Finalizing..."];
+let i=0;
+let stepInterval=setInterval(()=>{
+text.textContent=steps[i];
+percent.textContent=Math.floor((i+1)/steps.length*100)+"%";
+i++;if(i>=steps.length){clearInterval(stepInterval);
+setTimeout(()=>{
+loading.style.display="none";result.style.display="flex";
+document.querySelectorAll(".injectResult .checkPath").forEach(e=>e.style.animation="drawCheck .8s forwards, checkBounce .8s forwards");
+status.textContent="✅ Injection Successful for Free Fire";status.style.color="#0f0";
+},1500);}
+},1500);
+}
+
+document.getElementById("injectBtn").addEventListener("click",animateInject);
+}();
+</script>
+</body>
+</html>
